@@ -1,0 +1,41 @@
+{
+  "figma": {
+    "mcpServerName": "figma",
+    "fileId": "your-figma-file-id",
+    "includeComponents": [
+      "Button",
+      "Input",
+      "Card"
+    ],
+    "excludeComponents": []
+  },
+  "blazor": {
+    "outputPath": "./Components",
+    "namespace": "YourApp.Components",
+    "baseComponentLibrary": "MudBlazor"
+  },
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4",
+    "apiKey": "${OPENAI_API_KEY}",
+    "maxTokens": 4000,
+    "temperature": 0.2,
+    "fallbackModel": "gpt-3.5-turbo"
+  },
+  "mapping": {
+    "rulesPath": "./mapping-rules.json",
+    "autoMapByName": true,
+    "strictMode": false
+  },
+  "codeGeneration": {
+    "styleFormat": "scss",
+    "preserveExistingCode": true,
+    "addGeneratedAttribute": true,
+    "includeComments": true
+  },
+  "validation": {
+    "enabled": true,
+    "compileCheck": true,
+    "visualValidation": false
+  }
+}

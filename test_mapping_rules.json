@@ -1,0 +1,36 @@
+{
+  "mappings": [
+    {
+      "figmaType": "Button",
+      "blazorComponent": "CustomButton",
+      "mudBlazorBase": "MudButton",
+      "propertyMappings": {
+        "text": "Text",
+        "variant": "Variant",
+        "color": "Color",
+        "disabled": "Disabled"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius"
+      }
+    },
+    {
+      "figmaType": "Input",
+      "blazorComponent": "CustomInput",
+      "mudBlazorBase": "MudTextField",
+      "propertyMappings": {
+        "placeholder": "Placeholder",
+        "label": "Label",
+        "disabled": "Disabled",
+        "required": "Required"
+      },
+      "styleMapping": {}
+    }
+  ],
+  "defaultMappings": {
+    "color": "ColorToken",
+    "spacing": "SpacingValue",
+    "typography": "TypographyStyle"
+  }
+}

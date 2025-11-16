@@ -1,0 +1,97 @@
+@page "/demo"
+
+<PageTitle>Demo</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">MudBlazor Demo Page</MudText>
+<MudText Class="mb-4">This page demonstrates various MudBlazor components ready for Figma design testing.</MudText>
+
+<MudGrid>
+    <MudItem xs="12" sm="6" md="4">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Buttons</MudText>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mr-2 mb-2">Primary</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Secondary" Class="mr-2 mb-2">Secondary</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="mr-2 mb-2">Outlined</MudButton>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="4">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Text Fields</MudText>
+            <MudTextField @bind-Value="textValue" Label="Standard" Variant="Variant.Outlined" Class="mb-2" />
+            <MudTextField @bind-Value="textValue" Label="Filled" Variant="Variant.Filled" />
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="4">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Cards</MudText>
+            <MudCard>
+                <MudCardContent>
+                    <MudText Typo="Typo.body2">Sample card content</MudText>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary">Action</MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Chips</MudText>
+            <MudChip T="string" Color="Color.Primary">Primary Chip</MudChip>
+            <MudChip T="string" Color="Color.Secondary">Secondary Chip</MudChip>
+            <MudChip T="string" Color="Color.Success">Success Chip</MudChip>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Switches & Checkboxes</MudText>
+            <MudSwitch @bind-Value="switchValue" Color="Color.Primary" Label="Switch" />
+            <MudCheckBox @bind-Value="checkValue" Color="Color.Primary">Checkbox</MudCheckBox>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6" GutterBottom="true">Data Table</MudText>
+            <MudTable Items="@elements" Hover="true" Breakpoint="Breakpoint.Sm">
+                <HeaderContent>
+                    <MudTh>Name</MudTh>
+                    <MudTh>Position</MudTh>
+                    <MudTh>Status</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Name">@context.Name</MudTd>
+                    <MudTd DataLabel="Position">@context.Position</MudTd>
+                    <MudTd DataLabel="Status">
+                        <MudChip T="string" Color="@context.StatusColor" Size="Size.Small">@context.Status</MudChip>
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private string textValue = "";
+    private bool switchValue = true;
+    private bool checkValue = false;
+
+    private List<Element> elements = new()
+    {
+        new Element { Name = "John Doe", Position = "Developer", Status = "Active", StatusColor = Color.Success },
+        new Element { Name = "Jane Smith", Position = "Designer", Status = "Active", StatusColor = Color.Success },
+        new Element { Name = "Bob Johnson", Position = "Manager", Status = "Away", StatusColor = Color.Warning }
+    };
+
+    public class Element
+    {
+        public string Name { get; set; } = "";
+        public string Position { get; set; } = "";
+        public string Status { get; set; } = "";
+        public Color StatusColor { get; set; }
+    }
+}

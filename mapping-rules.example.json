@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "Example component mapping rules for Figma-to-Blazor Agent",
+  
+  "mappings": [
+    {
+      "figmaType": "Button",
+      "blazorComponent": "CustomButton",
+      "mudBlazorBase": "MudButton",
+      "description": "Primary button component with custom styling",
+      "propertyMappings": {
+        "text": "Text",
+        "variant": "Variant",
+        "color": "Color",
+        "disabled": "Disabled",
+        "size": "Size",
+        "fullWidth": "FullWidth",
+        "startIcon": "StartIcon",
+        "endIcon": "EndIcon"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius",
+        "padding": "Padding",
+        "fontSize": "FontSize"
+      }
+    },
+    {
+      "figmaType": "Input",
+      "blazorComponent": "CustomInput",
+      "mudBlazorBase": "MudTextField",
+      "description": "Text input field with validation support",
+      "propertyMappings": {
+        "placeholder": "Placeholder",
+        "label": "Label",
+        "disabled": "Disabled",
+        "required": "Required",
+        "helperText": "HelperText",
+        "error": "Error",
+        "variant": "Variant"
+      },
+      "styleMapping": {
+        "borderColor": "BorderColor",
+        "focusColor": "FocusColor"
+      }
+    },
+    {
+      "figmaType": "Card",
+      "blazorComponent": "CustomCard",
+      "mudBlazorBase": "MudCard",
+      "description": "Card container with header, content, and actions",
+      "propertyMappings": {
+        "elevation": "Elevation",
+        "outlined": "Outlined"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius",
+        "padding": "Padding",
+        "boxShadow": "BoxShadow"
+      }
+    },
+    {
+      "figmaType": "Dialog",
+      "blazorComponent": "CustomDialog",
+      "mudBlazorBase": "MudDialog",
+      "description": "Modal dialog with customizable content",
+      "propertyMappings": {
+        "title": "Title",
+        "maxWidth": "MaxWidth",
+        "fullWidth": "FullWidth",
+        "disableBackdropClick": "DisableBackdropClick"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius"
+      }
+    },
+    {
+      "figmaType": "Dropdown",
+      "blazorComponent": "CustomSelect",
+      "mudBlazorBase": "MudSelect",
+      "description": "Dropdown select component",
+      "propertyMappings": {
+        "label": "Label",
+        "placeholder": "Placeholder",
+        "disabled": "Disabled",
+        "required": "Required",
+        "variant": "Variant",
+        "dense": "Dense"
+      },
+      "styleMapping": {
+        "borderColor": "BorderColor"
+      }
+    },
+    {
+      "figmaType": "Checkbox",
+      "blazorComponent": "CustomCheckbox",
+      "mudBlazorBase": "MudCheckBox",
+      "description": "Checkbox input with label",
+      "propertyMappings": {
+        "label": "Label",
+        "disabled": "Disabled",
+        "color": "Color",
+        "dense": "Dense"
+      },
+      "styleMapping": {
+        "checkColor": "CheckColor"
+      }
+    },
+    {
+      "figmaType": "Switch",
+      "blazorComponent": "CustomSwitch",
+      "mudBlazorBase": "MudSwitch",
+      "description": "Toggle switch component",
+      "propertyMappings": {
+        "label": "Label",
+        "disabled": "Disabled",
+        "color": "Color"
+      },
+      "styleMapping": {
+        "thumbColor": "ThumbColor",
+        "trackColor": "TrackColor"
+      }
+    },
+    {
+      "figmaType": "Alert",
+      "blazorComponent": "CustomAlert",
+      "mudBlazorBase": "MudAlert",
+      "description": "Alert/notification component",
+      "propertyMappings": {
+        "severity": "Severity",
+        "variant": "Variant",
+        "dense": "Dense",
+        "noIcon": "NoIcon",
+        "closeIcon": "CloseIcon"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderColor": "BorderColor"
+      }
+    },
+    {
+      "figmaType": "Chip",
+      "blazorComponent": "CustomChip",
+      "mudBlazorBase": "MudChip",
+      "description": "Chip/tag component",
+      "propertyMappings": {
+        "text": "Text",
+        "color": "Color",
+        "variant": "Variant",
+        "size": "Size",
+        "icon": "Icon",
+        "onClose": "OnClose"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius"
+      }
+    },
+    {
+      "figmaType": "Avatar",
+      "blazorComponent": "CustomAvatar",
+      "mudBlazorBase": "MudAvatar",
+      "description": "Avatar component for user images",
+      "propertyMappings": {
+        "image": "Image",
+        "alt": "Alt",
+        "size": "Size",
+        "variant": "Variant",
+        "color": "Color"
+      },
+      "styleMapping": {
+        "backgroundColor": "BackgroundColor",
+        "borderRadius": "BorderRadius"
+      }
+    }
+  ],
+  
+  "defaultMappings": {
+    "color": "ColorToken",
+    "spacing": "SpacingValue",
+    "typography": "TypographyStyle",
+    "shadow": "ShadowValue",
+    "borderRadius": "BorderRadiusValue"
+  },
+  
+  "_comments": {
+    "mappings": "Array of component mapping rules",
+    "figmaType": "The component type name in Figma",
+    "blazorComponent": "The name of your custom Blazor component",
+    "mudBlazorBase": "The MudBlazor component to wrap",
+    "propertyMappings": "Map Figma properties to Blazor component parameters",
+    "styleMapping": "Map Figma styles to Blazor style properties",
+    "defaultMappings": "Default mappings for design tokens",
+    
+    "usage": "Add your own component mappings following the same structure",
+    "tip1": "Use autoMapByName in config.json to automatically map components with matching names",
+    "tip2": "Property names are case-sensitive",
+    "tip3": "The agent will use LLM to generate appropriate code based on these mappings"
+  }
+}

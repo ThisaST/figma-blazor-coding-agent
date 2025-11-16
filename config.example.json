@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "Example configuration for Figma-to-Blazor Agent",
+  
+  "figma": {
+    "mcpServerName": "figma",
+    "fileId": "your-figma-file-id-here",
+    "includeComponents": [
+      "Button",
+      "Input",
+      "Card",
+      "Dialog",
+      "Dropdown"
+    ],
+    "excludeComponents": [
+      "InternalComponent",
+      "DeprecatedButton"
+    ]
+  },
+  
+  "blazor": {
+    "outputPath": "./Components",
+    "namespace": "YourApp.Components",
+    "baseComponentLibrary": "MudBlazor"
+  },
+  
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4",
+    "apiKey": "${OPENAI_API_KEY}",
+    "maxTokens": 4000,
+    "temperature": 0.2,
+    "fallbackModel": "gpt-3.5-turbo"
+  },
+  
+  "mapping": {
+    "rulesPath": "./mapping-rules.json",
+    "autoMapByName": true,
+    "strictMode": false
+  },
+  
+  "codeGeneration": {
+    "styleFormat": "scss",
+    "preserveExistingCode": true,
+    "addGeneratedAttribute": true,
+    "includeComments": true
+  },
+  
+  "validation": {
+    "enabled": true,
+    "compileCheck": true,
+    "visualValidation": false
+  },
+  
+  "_comments": {
+    "figma.mcpServerName": "Name of the Figma MCP server configured in your MCP settings",
+    "figma.fileId": "Your Figma file ID (found in the URL: figma.com/file/FILE_ID/...)",
+    "figma.includeComponents": "List of component names to process (empty array = all components)",
+    "figma.excludeComponents": "List of component names to skip",
+    
+    "blazor.outputPath": "Directory where generated Blazor components will be written",
+    "blazor.namespace": "C# namespace for generated components",
+    "blazor.baseComponentLibrary": "Base component library (currently only MudBlazor supported)",
+    
+    "llm.provider": "LLM provider: 'openai', 'anthropic', or 'ollama'",
+    "llm.model": "Model name (e.g., 'gpt-4', 'claude-3-opus-20240229', 'llama2')",
+    "llm.apiKey": "API key (use ${ENV_VAR} syntax for environment variables)",
+    "llm.maxTokens": "Maximum tokens per generation request",
+    "llm.temperature": "Temperature for generation (0.0-1.0, lower = more deterministic)",
+    "llm.fallbackModel": "Model to use if primary model fails",
+    
+    "mapping.rulesPath": "Path to component mapping rules JSON file",
+    "mapping.autoMapByName": "Automatically map components with matching names",
+    "mapping.strictMode": "Fail if any components cannot be mapped",
+    
+    "codeGeneration.styleFormat": "Style format: 'scss' or 'css'",
+    "codeGeneration.preserveExistingCode": "Create backups before modifying existing files",
+    "codeGeneration.addGeneratedAttribute": "Add [GeneratedCode] attribute to components",
+    "codeGeneration.includeComments": "Include explanatory comments in generated code",
+    
+    "validation.enabled": "Enable validation after generation",
+    "validation.compileCheck": "Check if generated code compiles with dotnet build",
+    "validation.visualValidation": "Enable visual validation (requires additional setup)"
+  }
+}
